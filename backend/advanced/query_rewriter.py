@@ -25,6 +25,7 @@ Trade-off:
 
 from openai import OpenAI
 from backend.config import OPENAI_API_KEY, CHAT_MODEL
+from backend.telemetry import record_token_usage
 
 _client = OpenAI(api_key=OPENAI_API_KEY)
 
@@ -53,6 +54,7 @@ def rewrite(query: str) -> str:
         temperature=0,      # deterministic — same query always rewrites the same way
         max_tokens=80,
     )
+    record_token_usage("rewrite", CHAT_MODEL, response.usage)
     rewritten = response.choices[0].message.content.strip()
     print(f"[QueryRewriter] '{query}' → '{rewritten}'")
     return rewritten

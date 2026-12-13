@@ -30,6 +30,7 @@ In our pipeline:
 
 from openai import OpenAI
 from backend.config import OPENAI_API_KEY, CHAT_MODEL
+from backend.telemetry import record_token_usage
 
 _client = OpenAI(api_key=OPENAI_API_KEY)
 
@@ -52,6 +53,7 @@ def generate_hypothetical_document(query: str) -> str:
         temperature=0.3,    # slight creativity to expand vocabulary coverage
         max_tokens=150,
     )
+    record_token_usage("hyde", CHAT_MODEL, response.usage)
     hypothetical = response.choices[0].message.content.strip()
     print(f"[HyDE] Generated hypothetical document ({len(hypothetical)} chars)")
     return hypothetical

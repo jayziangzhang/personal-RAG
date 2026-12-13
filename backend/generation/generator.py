@@ -26,6 +26,7 @@ from openai import OpenAI
 from langchain_core.documents import Document
 
 from backend.config import OPENAI_API_KEY, CHAT_MODEL
+from backend.telemetry import record_token_usage
 
 _client = OpenAI(api_key=OPENAI_API_KEY)
 
@@ -85,6 +86,7 @@ Question: {query}"""
         max_tokens=512,
     )
 
+    record_token_usage("generation", CHAT_MODEL, response.usage)
     answer = response.choices[0].message.content.strip()
 
     return GenerationResult(
