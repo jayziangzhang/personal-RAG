@@ -197,7 +197,7 @@ environment. Keep the repository root as each service's root directory.
 
 Set `RAILWAY_DOCKERFILE_PATH` on each monitoring service to its Dockerfile
 path. The Prometheus configuration assumes the API's private domain is
-`api.railway.internal:8000`; update `monitoring/railway/prometheus.yml` if it
+`personal-rag.railway.internal:8000`; update `monitoring/railway/prometheus.yml` if it
 differs. In the API set `OPENAI_API_KEY` and
 `OTEL_EXPORTER_OTLP_TRACES_ENDPOINT=http://tempo.railway.internal:4317` (using
 the actual Tempo private domain). In Grafana set `PROMETHEUS_URL` and `TEMPO_URL`
